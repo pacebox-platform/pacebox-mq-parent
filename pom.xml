@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>tech.mhuang.pacebox</groupId>
+    <artifactId>pacebox-mq-parent</artifactId>
+    <packaging>pom</packaging>
+    <version>1.0.0</version>
+    <modules>
+        <module>pacebox-mq-rocketmq</module>
+        <module>pacebox-mq-kafka</module>
+        <module>pacebox-mq-rabbitmq</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <mq.rocket.version>5.0.0</mq.rocket.version>
+        <mq.version>1.0.0</mq.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>tech.mhuang.pacebox</groupId>
+            <artifactId>pacebox-mq</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+
+    </dependencies>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.apache.rocketmq</groupId>
+                <artifactId>rocketmq-client</artifactId>
+                <version>${mq.rocket.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+</project>
