@@ -4,7 +4,6 @@ import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.Producer;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.clients.producer.ProducerRecord;
-import org.apache.kafka.clients.producer.RecordMetadata;
 import tech.mhuang.pacebox.core.check.CheckAssert;
 import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.observer.AbstractObServer;
@@ -81,29 +80,28 @@ public class DefaultKafkaProducer<K, V> extends AbstractObServer<Map> implements
         this.prop = null;
     }
 
-    private void doSend(String topic,K key,V value,BaseMqSendResponseCallback callback){
+    private void doSend(String topic, K key, V value, BaseMqSendResponseCallback callback) {
         CheckAssert.check(producer, "producer is null");
-        if(callback == null){
+        if (callback == null) {
             //同步
             try {
                 producer.send(new ProducerRecord<>(topic, key, value)).get();
-            } catch (InterruptedException e) {
-                throw new BusinessException(e);
-            } catch (ExecutionException e) {
+            } catch (InterruptedException | ExecutionException e) {
                 throw new BusinessException(e);
             }
-        }else{
+        } else {
             //异步
-            producer.send(new ProducerRecord<>(topic, key, value),(metadata,ex)->{
+            producer.send(new ProducerRecord<>(topic, key, value), (metadata, ex) -> {
                 MqSendResponseMessage message = new MqSendResponseMessage();
                 message.setTopic(metadata.topic());
                 message.setOffset(metadata.offset());
                 message.setPartition(metadata.partition());
                 message.setTimestamp(metadata.timestamp());
-                callback.onCompletion(message,new BusinessException(ex));
+                callback.onCompletion(message, new BusinessException(ex));
             });
         }
     }
+
     @Override
     public void send(String topic, K key, V value) {
         this.send(topic, key, value, null);
@@ -115,6 +113,6 @@ public class DefaultKafkaProducer<K, V> extends AbstractObServer<Map> implements
         CheckAssert.check(topic, "topic is null");
         CheckAssert.check(key, "key is null");
         CheckAssert.check(value, "value is null");
-        this.doSend(topic,key,value,callback);
+        this.doSend(topic, key, value, callback);
     }
 }

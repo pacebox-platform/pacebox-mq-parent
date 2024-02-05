@@ -1,12 +1,12 @@
 package tech.mhuang.pacebox.mq.kafka.partition;
 
-import com.alibaba.fastjson2.JSON;
-import com.alibaba.fastjson2.JSONObject;
 import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.apache.kafka.common.PartitionInfo;
 import org.apache.kafka.common.TopicPartition;
+import tech.mhuang.pacebox.core.dict.BasicDict;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
+import tech.mhuang.pacebox.json.BaseJsonService;
 import tech.mhuang.pacebox.mq.admin.event.MqEvent;
 import tech.mhuang.pacebox.mq.admin.external.BaseMqPartitionGeneratorService;
 import tech.mhuang.pacebox.mq.consumer.bean.MqConsumerBean;
@@ -20,9 +20,9 @@ import java.util.Map;
 public class DefaultKafkaPartitionService implements BaseMqPartitionGeneratorService {
 
     @Override
-    public List<JSONObject> generator(MqConsumerBean consumerBean) {
+    public List<BasicDict> generator(MqConsumerBean consumerBean, BaseJsonService jsonConverter) {
         List result = new ArrayList();
-        JSONObject map = JSON.parseObject(JSON.toJSONString(consumerBean));
+        Map map = jsonConverter.toMap(consumerBean);
         String[] topics = StringUtil.split(consumerBean.getTopic(), ",");
         if (CollectionUtil.isNotEmpty(topics)) {
             for (String topic : topics) {
@@ -69,9 +69,9 @@ public class DefaultKafkaPartitionService implements BaseMqPartitionGeneratorSer
         }
     }
 
-    private static JSONObject initPartition(Map<String, Object> props, List<TopicPartition> partitions,
+    private static BasicDict initPartition(Map<String, Object> props, List<TopicPartition> partitions,
                                             String topic, MqConsumerBean consumerBean) {
-        JSONObject params = new JSONObject(8);
+        BasicDict params = new BasicDict(8);
         params.put(MqGlobal.ACTION, MqEvent.CREATE);
         params.put(MqGlobal.PARTITION, partitions);
         params.put(MqGlobal.TOPIC, topic);

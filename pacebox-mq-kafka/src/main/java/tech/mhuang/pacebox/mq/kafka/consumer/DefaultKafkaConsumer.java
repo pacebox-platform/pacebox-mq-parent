@@ -1,11 +1,11 @@
 package tech.mhuang.pacebox.mq.kafka.consumer;
 
-import com.alibaba.fastjson2.JSONObject;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.apache.kafka.common.TopicPartition;
+import tech.mhuang.pacebox.core.dict.BasicDict;
 import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.observer.AbstractObServer;
 import tech.mhuang.pacebox.core.reflect.BaseReflectInvoke;
@@ -25,7 +25,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 @Slf4j
-public class DefaultKafkaConsumer extends  AbstractObServer<JSONObject> implements BaseMqConsumer<JSONObject> {
+public class DefaultKafkaConsumer extends  AbstractObServer<BasicDict> implements BaseMqConsumer<BasicDict> {
 
     @Setter
     private String topic;
@@ -75,10 +75,10 @@ public class DefaultKafkaConsumer extends  AbstractObServer<JSONObject> implemen
     @Override
     protected void execute() {
         if (MqEvent.CREATE == data.getOrDefault(MqGlobal.ACTION, MqEvent.CREATE)) {
-            this.topic = data.getString(MqGlobal.TOPIC);
-            this.consumerBean = (MqConsumerBean) data.get("consumerBean");
-            this.partition = (List<TopicPartition>) data.get(MqGlobal.PARTITION);
-            this.consumerMap = data.getJSONObject("consumerMap");
+            this.topic = data.get(MqGlobal.TOPIC,String.class);
+            this.consumerBean = data.get("consumerBean");
+            this.partition = data.get(MqGlobal.PARTITION);
+            this.consumerMap = data.get("consumerMap",Map.class);
         }
         if (MqEvent.DESTROY == data.get(MqGlobal.ACTION)) {
             stop();
@@ -166,7 +166,6 @@ public class DefaultKafkaConsumer extends  AbstractObServer<JSONObject> implemen
             if(log.isDebugEnabled()){
                 log.debug("kafka consumer {} closed", topic);
             }
-
         }
     }
 }
