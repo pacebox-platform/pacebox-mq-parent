@@ -1,8 +1,9 @@
 package tech.mhuang.pacebox.mq.kafka.partition;
 
-import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.producer.Partitioner;
 import org.apache.kafka.common.Cluster;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.Map;
 import java.util.Random;
@@ -14,9 +15,9 @@ import java.util.Random;
  * @author mhuang
  * @since 1.0.0
  */
-@Slf4j
 public class HashPartition implements Partitioner {
 
+    private final Logger log = LoggerFactory.getLogger(HashPartition.class);
     private final Random random = new Random();
 
     @Override

@@ -5,16 +5,24 @@
     <parent>
         <artifactId>pacebox-mq-parent</artifactId>
         <groupId>tech.mhuang.pacebox</groupId>
-        <version>1.0.0</version>
+        <version>1.0.3-jdk24</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>pacebox-mq-rabbitmq</artifactId>
-
+    <name>pacebox-mq-rabbitmq</name>
+    <description>pacebox-mq-rabbitmq-des</description>
+    <url>https://gitee.com/pacebox/pacebox-mq-parent</url>
     <properties>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <dependencies>
+        <dependency>
+            <groupId>com.rabbitmq</groupId>
+            <artifactId>amqp-client</artifactId>
+        </dependency>
+    </dependencies>
 </project>

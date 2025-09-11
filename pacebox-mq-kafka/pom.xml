@@ -5,18 +5,18 @@
     <parent>
         <artifactId>pacebox-mq-parent</artifactId>
         <groupId>tech.mhuang.pacebox</groupId>
-        <version>1.0.0</version>
+        <version>1.0.3-jdk24</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>pacebox-mq-kafka</artifactId>
-
+    <name>pacebox-mq-kafka</name>
+    <description>pacebox-mq-kafka-des</description>
+    <url>https://gitee.com/pacebox/pacebox-mq-parent</url>
     <properties>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <kafka.client.version>3.5.1</kafka.client.version>
-
     </properties>
 
     <dependencies>
@@ -24,7 +24,6 @@
         <dependency>
             <groupId>org.apache.kafka</groupId>
             <artifactId>kafka-clients</artifactId>
-            <version>${kafka.client.version}</version>
             <exclusions>
                 <exclusion>
                     <artifactId>slf4j-api</artifactId>

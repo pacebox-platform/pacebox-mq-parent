@@ -4,6 +4,7 @@ import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.Producer;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.clients.producer.ProducerRecord;
+import org.apache.kafka.clients.producer.RecordMetadata;
 import tech.mhuang.pacebox.core.check.CheckAssert;
 import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.observer.AbstractObServer;
@@ -12,11 +13,14 @@ import tech.mhuang.pacebox.mq.admin.external.BaseMqProducer;
 import tech.mhuang.pacebox.mq.global.constans.MqGlobal;
 import tech.mhuang.pacebox.mq.kafka.global.KafkaGlobal;
 import tech.mhuang.pacebox.mq.producer.bean.BaseMqSendResponseCallback;
+import tech.mhuang.pacebox.mq.producer.bean.MqSendRequestMessage;
 import tech.mhuang.pacebox.mq.producer.bean.MqSendResponseMessage;
+import tech.mhuang.pacebox.mq.producer.bean.MqSendResponseSyncMessage;
 
 import java.util.Map;
 import java.util.Properties;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Future;
 
 /**
  * kafka生产者
@@ -80,31 +84,49 @@ public class DefaultKafkaProducer<K, V> extends AbstractObServer<Map> implements
         this.prop = null;
     }
 
-    private void doSend(String topic, K key, V value, BaseMqSendResponseCallback callback) {
-        CheckAssert.check(producer, "producer is null");
-        if (callback == null) {
-            //同步
-            try {
-                producer.send(new ProducerRecord<>(topic, key, value)).get();
-            } catch (InterruptedException | ExecutionException e) {
-                throw new BusinessException(e);
-            }
-        } else {
-            //异步
-            producer.send(new ProducerRecord<>(topic, key, value), (metadata, ex) -> {
-                MqSendResponseMessage message = new MqSendResponseMessage();
-                message.setTopic(metadata.topic());
-                message.setOffset(metadata.offset());
-                message.setPartition(metadata.partition());
-                message.setTimestamp(metadata.timestamp());
-                callback.onCompletion(message, new BusinessException(ex));
-            });
+    private MqSendResponseSyncMessage doSend(String topic, K key, V value) {
+        MqSendResponseSyncMessage message = new MqSendResponseSyncMessage();
+        Future<RecordMetadata> metadataFuture = producer.send(new ProducerRecord<>(topic, key, value));
+        try {
+            RecordMetadata metadata = metadataFuture.get();
+            message.setTopic(metadata.topic());
+            message.setOffset(metadata.offset());
+            message.setPartition(metadata.partition());
+            message.setTimestamp(metadata.timestamp());
+        } catch (InterruptedException | ExecutionException e) {
+            message.setError(new BusinessException(e));
         }
+        return message;
+    }
+
+    private void doSend(String topic, K key, V value, BaseMqSendResponseCallback callback) {
+        producer.send(new ProducerRecord<>(topic, key, value), (metadata, ex) -> {
+            MqSendResponseMessage message = new MqSendResponseMessage();
+            message.setTopic(metadata.topic());
+            message.setOffset(metadata.offset());
+            message.setPartition(metadata.partition());
+            message.setTimestamp(metadata.timestamp());
+            callback.onCompletion(message, new BusinessException(ex));
+        });
     }
 
     @Override
-    public void send(String topic, K key, V value) {
-        this.send(topic, key, value, null);
+    public MqSendResponseSyncMessage send(String topic, K key, V value) {
+        CheckAssert.check(producer, "producer is null");
+        CheckAssert.check(topic, "topic is null");
+        CheckAssert.check(key, "key is null");
+        CheckAssert.check(value, "value is null");
+        return this.doSend(topic, key, value);
+    }
+
+    @Override
+    public MqSendResponseSyncMessage send(MqSendRequestMessage message) {
+        return this.send(message.getTopic(), (K) message.getTag(), (V) message.getBody());
+    }
+
+    @Override
+    public void send(MqSendRequestMessage message, BaseMqSendResponseCallback callback) {
+        this.send(message.getTopic(), (K) message.getTag(), (V) message.getBody(), callback);
     }
 
     @Override
