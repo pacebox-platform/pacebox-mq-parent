@@ -3,7 +3,8 @@ package tech.mhuang.pacebox.mq.rabbitmq.global;
 import com.rabbitmq.client.Channel;
 import com.rabbitmq.client.Connection;
 import com.rabbitmq.client.ConnectionFactory;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.observer.AbstractObServer;
 import tech.mhuang.pacebox.core.util.StringUtil;
@@ -11,9 +12,9 @@ import tech.mhuang.pacebox.mq.global.constans.MqGlobal;
 
 import java.util.Map;
 
-@Slf4j
 public abstract class EndPoint<T> extends AbstractObServer<T> {
 
+    private static final Logger log = LoggerFactory.getLogger(EndPoint.class);
     protected Connection connection;
     protected Channel channel;
     protected String endpointName;
@@ -54,7 +55,7 @@ public abstract class EndPoint<T> extends AbstractObServer<T> {
             this.channel.close();
             this.connection.close();
         } catch (Exception e) {
-
+            log.error("endPoint Stop -> err", e);
         }
 
     }
