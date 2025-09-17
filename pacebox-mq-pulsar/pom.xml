@@ -6,7 +6,7 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-mq-parent</artifactId>
-        <version>1.0.4-jdk24</version>
+        <version>1.0.0-jdk25</version>
     </parent>
 
     <artifactId>pacebox-mq-pulsar</artifactId>
@@ -14,8 +14,8 @@
     <description>pacebox-mq-pulsar-des</description>
     <url>https://gitee.com/pacebox/pacebox-mq-parent</url>
     <properties>
-        <maven.compiler.source>24</maven.compiler.source>
-        <maven.compiler.target>24</maven.compiler.target>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
