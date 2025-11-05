@@ -6,7 +6,7 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-mq-parent</artifactId>
-        <version>1.0.0-jdk25</version>
+        <version>1.0.1-jdk25</version>
     </parent>
 
     <artifactId>pacebox-mq-pulsar</artifactId>

@@ -7,7 +7,7 @@
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-mq-parent</artifactId>
     <packaging>pom</packaging>
-    <version>1.0.0-jdk25</version>
+    <version>1.0.1-jdk25</version>
     <name>pacebox-mq-parent</name>
     <description>pacebox-mq-parent-des</description>
     <url>https://gitee.com/pacebox/pacebox-mq-parent</url>
@@ -25,9 +25,9 @@
         <java.version>25</java.version>
         <mq.rocket.version>5.3.3</mq.rocket.version>
         <mq.kafka.version>4.1.0</mq.kafka.version>
-        <mq.rabbit.version>5.26.0</mq.rabbit.version>
-        <mq.version>1.0.0-jdk25</mq.version>
-        <mq.pulsar.version>4.1.0</mq.pulsar.version>
+        <mq.rabbit.version>5.27.0</mq.rabbit.version>
+        <mq.version>1.0.1-jdk25</mq.version>
+        <mq.pulsar.version>4.1.1</mq.pulsar.version>
     </properties>
 
     <dependencies>
