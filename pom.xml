@@ -24,10 +24,10 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>25</java.version>
         <mq.rocket.version>5.3.3</mq.rocket.version>
-        <mq.kafka.version>4.1.0</mq.kafka.version>
-        <mq.rabbit.version>5.27.0</mq.rabbit.version>
+        <mq.kafka.version>4.1.1</mq.kafka.version>
+        <mq.rabbit.version>5.27.1</mq.rabbit.version>
         <mq.version>1.0.1-jdk25</mq.version>
-        <mq.pulsar.version>4.1.1</mq.pulsar.version>
+        <mq.pulsar.version>4.1.2</mq.pulsar.version>
     </properties>
 
     <dependencies>
