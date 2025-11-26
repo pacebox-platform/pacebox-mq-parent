@@ -32,7 +32,7 @@ public class DefaultRocketmqProducer<K, V> extends AbstractObServer<Map> impleme
 
     private DefaultMQProducer producer;
 
-    private BaseJsonService jsonService;
+    private final BaseJsonService jsonService;
 
     public DefaultRocketmqProducer(BaseJsonService jsonService) {
         this.jsonService = jsonService;

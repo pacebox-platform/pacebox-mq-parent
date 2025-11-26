@@ -17,7 +17,7 @@ import tech.mhuang.pacebox.mq.admin.transaction.TransactionMessage;
  */
 public class DefaultRocketmqTransactionListener implements TransactionListener {
 
-    private MqTransactionListener mqTransactionListener;
+    private final MqTransactionListener mqTransactionListener;
 
     public DefaultRocketmqTransactionListener(MqTransactionListener mqTransactionListener) {
         this.mqTransactionListener = mqTransactionListener;

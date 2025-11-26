@@ -24,7 +24,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class DefaultPulsarConsumer extends EndPoint<BasicDict> implements BaseMqConsumer<BasicDict> {
 
-    private static Logger log = LoggerFactory.getLogger(DefaultPulsarConsumer.class);
+    private static final Logger log = LoggerFactory.getLogger(DefaultPulsarConsumer.class);
     private String topic;
 
     private String group;

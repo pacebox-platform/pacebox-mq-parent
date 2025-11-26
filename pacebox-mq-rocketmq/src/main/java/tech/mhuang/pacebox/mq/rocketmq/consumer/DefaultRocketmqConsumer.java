@@ -30,7 +30,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class DefaultRocketmqConsumer extends AbstractObServer<BasicDict> implements BaseMqConsumer<BasicDict> {
 
-    private static Logger log = LoggerFactory.getLogger(DefaultRocketmqConsumer.class);
+    private static final Logger log = LoggerFactory.getLogger(DefaultRocketmqConsumer.class);
     private String topic;
 
     private Map<String, Object> consumerMap;

@@ -20,7 +20,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class DefaultPulsarProducer<K, V> extends EndPoint<Map> implements BaseMqProducer<K, V, Map> {
 
-    private BaseJsonService jsonService;
+    private final BaseJsonService jsonService;
 
     public DefaultPulsarProducer(BaseJsonService jsonService) {
         this.jsonService = jsonService;

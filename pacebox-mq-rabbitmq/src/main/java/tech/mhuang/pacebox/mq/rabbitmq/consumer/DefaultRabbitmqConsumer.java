@@ -22,7 +22,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class DefaultRabbitmqConsumer extends EndPoint<BasicDict> implements BaseMqConsumer<BasicDict> {
 
-    private static Logger log = LoggerFactory.getLogger(DefaultRabbitmqConsumer.class);
+    private static final Logger log = LoggerFactory.getLogger(DefaultRabbitmqConsumer.class);
     private String group;
 
     private String topic;

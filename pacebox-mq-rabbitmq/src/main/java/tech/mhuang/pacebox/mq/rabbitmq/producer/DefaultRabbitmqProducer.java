@@ -18,7 +18,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class DefaultRabbitmqProducer<K, V> extends EndPoint<Map> implements BaseMqProducer<K, V, Map> {
 
-    private BaseJsonService jsonService;
+    private final BaseJsonService jsonService;
 
     public DefaultRabbitmqProducer(BaseJsonService jsonService) {
         this.jsonService = jsonService;
